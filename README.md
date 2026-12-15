@@ -16,8 +16,8 @@ You’ll need Node.js 22.12 or newer, npm, and a MongoDB instance. The email ver
 Clone the repository and create the API environment file.
 
 ```sh
-git clone https://github.com/BaraaZino/SWE363-Project.git
-cd SWE363-Project
+git clone https://github.com/BaraaZino/Khadamaty.git
+cd Khadamaty
 cp backend-khadamaty/.env.example backend-khadamaty/.env
 ```
 
