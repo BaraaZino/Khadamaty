@@ -44,7 +44,6 @@ function App() {
         <Route path="/signup/selection" element={<SignUpSelection />} />
         <Route path="/signup/verify" element={<OTPVerification />} />
         <Route path="/signup/customer/error" element={<SignUpCustomerError />} />
-        <Route path="/signup/customer/error" element={<SignUpCustomerError />} />
         <Route path="/signup/provider/error" element={<SignUpProviderError />} />
         <Route path="/provider/awaiting-approval" element={<AwaitingApproval />} />
         <Route path="/signin" element={<SignIn role="customer" />} />

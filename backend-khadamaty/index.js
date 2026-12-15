@@ -111,7 +111,6 @@ app.get("/customer/active-requests", getActiveRequests);
 app.get("/customer/past-requests", getPastRequests);
 app.post("/customer/save-service", saveService);
 app.get("/customer/saved-services", getSavedServices);
-app.get("/customer/saved-services", getSavedServices);
 app.delete("/customer/unsave-service", unsaveService);
 app.get("/public/providers/featured", getFeaturedProviders);
 

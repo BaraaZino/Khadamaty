@@ -1,5 +1,7 @@
-// Prefer env override, otherwise hit the deployed backend
-const API_BASE_URL = 'https://khadamaty-2av1.onrender.com';
+const defaultApiBaseUrl = import.meta.env.DEV
+  ? 'http://localhost:8000'
+  : 'https://khadamaty-2av1.onrender.com';
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || defaultApiBaseUrl).replace(/\/+$/, '');
 
 const defaultHeaders = {
   'Content-Type': 'application/json',

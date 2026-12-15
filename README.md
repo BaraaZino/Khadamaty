@@ -1,140 +1,53 @@
-# Khadamaty - Service Provider Platform
+# Khadamaty
 
-A comprehensive service provider platform built with React.js, implementing a full-featured design from Figma.
+Khadamaty is a home-services marketplace built for KFUPM’s SWE363 course. Customers can browse services, save listings, and track bookings. Providers can publish listings and manage incoming requests. Administrators can review provider applications and manage user accounts.
 
-## 🚀 Features
+| Directory | Stack and responsibilities |
+| --- | --- |
+| [`frontend/`](frontend/) | React, React Router, Vite, and Ionicons. Contains the public site, sign-up flows, and role-specific dashboards. |
+| [`backend-khadamaty/`](backend-khadamaty/) | Express, MongoDB, and Mongoose. Handles account verification, service listings, bookings, and provider approvals. |
 
-- **Landing Page**: Showcase platform features and services
-- **User Authentication**: Sign up, OTP verification, role selection (Customer/Provider/Admin)
-- **Customer Dashboard**: Browse services, view featured providers
-- **Service Provider Portal**: 
-  - Manage services
-  - Handle pending, active, and past requests
-  - View and respond to customer reviews
-- **Admin Dashboard**:
-  - Approve/reject provider applications
-  - View all users
-  - Monitor most requested providers
+The provider reviews page uses sample data for reviews and replies.
 
-## 🛠️ Tech Stack
+## Run locally
 
-- **React 18.2** - UI Library
-- **React Router 6** - Navigation
-- **Vite** - Build tool and dev server
-- **Ionicons** - Icon library
-- **CSS Modules** - Styling
+You’ll need Node.js 22.12 or newer, npm, and a MongoDB instance. The email verification flow also requires a Gmail account with an app password.
 
-## 📦 Installation
+Clone the repository and create the API environment file.
 
-1. Clone the repository:
-```bash
-git clone <repository-url>
-cd khadamaty
+```sh
+git clone https://github.com/BaraaZino/SWE363-Project.git
+cd SWE363-Project
+cp backend-khadamaty/.env.example backend-khadamaty/.env
 ```
 
-2. Install dependencies:
-```bash
-npm install
+Update the environment file for your MongoDB instance and email account, then start the API.
+
+```sh
+npm --prefix backend-khadamaty ci
+npm --prefix backend-khadamaty start
 ```
 
-3. Start the development server:
-```bash
-npm run dev
+The default API port is `8000`. See the [backend setup guide](backend-khadamaty/README.md) for environment variables and API documentation.
+
+From the repository root, start Vite in another terminal.
+
+```sh
+npm --prefix frontend ci
+npm --prefix frontend run dev
 ```
 
-The application will open at `http://localhost:3000`
+Open [http://localhost:3000](http://localhost:3000). The dev server uses the local API at `http://localhost:8000`. Set `VITE_API_BASE_URL` in `frontend/.env.local` to use a different API endpoint. Production builds default to the project's hosted API and accept the same override at build time.
 
-## 🏗️ Project Structure
+## Build the frontend
 
-```
-SWE363-Project/
-├── README.md
-├── package.json                # Workspace configuration (scripts, shared tools)
-├── backend-khadamaty/          # Express + MongoDB API
-│   ├── index.js
-│   ├── customer.js
-│   ├── schemas.js
-│   ├── seed.js
-│   ├── package.json
-│   └── package-lock.json
-├── frontend/                   # React/Vite application
-│   ├── index.html
-│   ├── package.json
-│   ├── vite.config.js
-│   └── src/
-│       ├── api/
-│       │   ├── client.js       # shared fetch wrapper
-│       │   └── customer.js     # customer-specific API helpers
-│       ├── components/
-│       │   ├── Header/
-│       │   └── Sidebar/
-│       ├── context/
-│       ├── data/
-│       ├── pages/
-│       │   ├── LandingPage/
-│       │   ├── Auth/
-│       │   ├── Customer/
-│       │   ├── Provider/
-│       │   └── Admin/
-│       ├── App.jsx
-│       ├── main.jsx
-│       └── index.css
-└── venv/ (optional)            # Local Python virtualenv used during development
+```sh
+npm --prefix frontend run build
+npm --prefix frontend run preview
 ```
 
-## 🎨 Design System
+Vite writes the production bundle to `frontend/dist/`.
 
-The application follows the Figma design with:
-- **Primary Colors**: Grays (#A7A7A7, #9D9D9D, #908C8C)
-- **Typography**: 
-  - Inknut Antiqua (headings)
-  - Inder (body text)
-  - Inclusive Sans (buttons)
-- **Components**: Modern card-based UI with rounded corners
-- **Responsive**: Mobile-first approach with breakpoints at 768px and 1024px
+## Credits
 
-## 📱 Routes
-
-- `/` - Landing Page
-- `/signup` - Customer Sign Up
-- `/signup/selection` - Role Selection
-- `/signup/verify` - OTP Verification
-- `/customer/dashboard` - Customer Dashboard
-- `/provider/*` - Provider pages (services, pending, active, past, reviews)
-- `/admin/*` - Admin pages (dashboard, users)
-
-## 🔧 Available Scripts
-
-- `npm run dev` - Start development server
-- `npm run build` - Build for production
-- `npm run preview` - Preview production build
-- `npm run lint` - Run ESLint
-
-## 🌟 Key Features Implemented
-
-✅ Responsive design matching Figma specifications  
-✅ Icon-based navigation using Ionicons  
-✅ Role-based dashboards (Customer, Provider, Admin)  
-✅ Request management system  
-✅ Review and rating system  
-✅ User approval workflow  
-✅ Search functionality  
-✅ Modern, clean UI with smooth transitions
-
-## 🚧 Future Enhancements
-
-- Backend API integration
-- Real-time notifications
-- Advanced filtering and search
-- Payment integration
-- Chat/messaging system
-- Analytics dashboard
-- Mobile app version
-
-## 📄 License
-
-This project is part of SWE363 course at KFUPM.
-
-## 👥 Team
-
-Created by the Khadamaty development team
+Created by the Khadamaty development team for SWE363 at King Fahd University of Petroleum and Minerals.

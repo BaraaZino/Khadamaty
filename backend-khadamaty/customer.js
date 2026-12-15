@@ -68,7 +68,6 @@ export async function handleSignup(req, res) {
         const otpExpiry = new Date(Date.now() + 60 * 1000); // 1 minute expiry
         const customer = new Customer({ name, email, password: hashedPassword, phone, otp, otpExpiry });
         await customer.save();
-        console.log("DEV MODE - Generated OTP:", otp);
         res.status(201).json({ message: "Customer created successfully", customerId: customer._id });
         await sendOTP(customer.otp, customer.email); // Call the sendOTP function
     } catch (error) {
